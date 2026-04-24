@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAA ACA Auto Policy Mockup - Ann Reisenweber</title>
+  <style>
+    :root {
+      --aaa-blue: #003b7a;
+      --aaa-blue-dark: #00244d;
+      --aaa-yellow: #ffd100;
+      --aaa-yellow-soft: #ffe680;
+      --aaa-gray-900: #1d2430;
+      --aaa-gray-700: #4e5b70;
+      --aaa-gray-500: #7b8798;
+      --aaa-gray-200: #e5ebf2;
+      --aaa-gray-100: #f5f8fc;
+      --white: #ffffff;
+      --green: #0f8a5f;
+      --red: #b42318;
+      --shadow: 0 16px 40px rgba(7, 33, 66, 0.12);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #f8fbff 0%, #eef4fb 100%);
+      color: var(--aaa-gray-900);
+    }
+
+    .container {
+      width: min(1400px, calc(100% - 32px));
+      margin: 24px auto 40px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--aaa-blue-dark) 0%, var(--aaa-blue) 58%, #0a59ad 100%);
+      color: var(--white);
+      border-radius: 28px;
+      padding: 28px 30px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -90px;
+      top: -70px;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(255,209,0,.35) 0%, rgba(255,209,0,0) 68%);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--aaa-yellow);
+      color: var(--aaa-blue-dark);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      box-shadow: inset 0 0 0 3px rgba(255,255,255,0.35);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.9rem;
+      line-height: 1.1;
+    }
+
+    .brand p, .hero p {
+      margin: 6px 0 0;
+      color: rgba(255,255,255,0.88);
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.16);
+      font-size: 0.95rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .summary-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(160px, 1fr));
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .summary-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 18px;
+      padding: 16px;
+      min-height: 108px;
+    }
+
+    .summary-card .label {
+      color: rgba(255,255,255,0.72);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .summary-card .value {
+      margin-top: 8px;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 20px;
+      margin-top: 22px;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid rgba(0,59,122,0.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .panel h2 {
+      margin: 0 0 16px;
+      font-size: 1.25rem;
+      color: var(--aaa-blue-dark);
+    }
+
+    .policy-grid, .customer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      background: var(--aaa-gray-100);
+      border: 1px solid var(--aaa-gray-200);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .field .k {
+      color: var(--aaa-gray-500);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 6px;
+    }
+
+    .field .v {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--aaa-gray-900);
+    }
+
+    .field .sub {
+      margin-top: 4px;
+      font-size: 0.88rem;
+      color: var(--aaa-gray-700);
+    }
+
+    .stack { display: grid; gap: 20px; }
+
+    .cover-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .cover-item {
+      border: 1px solid var(--aaa-gray-200);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      background: linear-gradient(180deg, #fff 0%, #fbfdff 100%);
+    }
+
+    .cover-item strong { display: block; color: var(--aaa-blue-dark); }
+    .cover-item span { color: var(--aaa-gray-700); font-size: 0.92rem; }
+    .limit {
+      white-space: nowrap;
+      font-weight: 800;
+      color: var(--aaa-blue);
+    }
+
+    .vehicle-card {
+      border: 1px solid rgba(0,59,122,0.08);
+      border-radius: 24px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-top: 18px;
+    }
+
+    .vehicle-header {
+      padding: 22px 22px 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      border-bottom: 1px solid var(--aaa-gray-200);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .vehicle-title h3 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--aaa-blue-dark);
+    }
+
+    .vehicle-title p {
+      margin: 6px 0 0;
+      color: var(--aaa-gray-700);
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: 1px solid rgba(0,59,122,0.12);
+      background: #fff;
+      color: var(--aaa-blue-dark);
+    }
+
+    .pill.yellow {
+      background: rgba(255, 209, 0, 0.18);
+      border-color: rgba(255, 209, 0, 0.45);
+    }
+
+    .vehicle-body {
+      padding: 20px 22px 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .spec {
+      background: var(--aaa-gray-100);
+      border: 1px solid var(--aaa-gray-200);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .spec .k {
+      font-size: 0.78rem;
+      color: var(--aaa-gray-500);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 6px;
+    }
+
+    .spec .v {
+      font-weight: 800;
+      color: var(--aaa-gray-900);
+      line-height: 1.35;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 16px;
+    }
+
+    .notes-box {
+      background: linear-gradient(180deg, #fffdf4 0%, #fff8d8 100%);
+      border: 1px solid rgba(255,209,0,0.45);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .notes-box h4,
+    .coverage-card h4,
+    .driver-card h4 { margin: 0 0 10px; color: var(--aaa-blue-dark); }
+
+    .notes-box ul,
+    .driver-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--aaa-gray-700);
+      line-height: 1.6;
+    }
+
+    .coverage-card {
+      border: 1px solid var(--aaa-gray-200);
+      border-radius: 18px;
+      padding: 16px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--aaa-gray-200);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--aaa-gray-500);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .status-good {
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      color: var(--aaa-gray-700);
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    .muted { color: var(--aaa-gray-500); }
+
+    @media (max-width: 1080px) {
+      .layout, .two-col, .summary-grid, .spec-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .container { width: min(100% - 20px, 100%); }
+      .layout, .summary-grid, .policy-grid, .customer-grid, .spec-grid, .two-col { grid-template-columns: 1fr; }
+      .hero { padding: 22px 18px; }
+      .panel, .vehicle-body, .vehicle-header { padding-left: 16px; padding-right: 16px; }
+      .brand h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="brand">
+            <div class="brand-mark">AAA</div>
+            <div>
+              <h1>AAA ACA Auto Insurance</h1>
+              <p>Personal Auto Policy Dashboard - Mockup for Ann Reisenweber</p>
+            </div>
+          </div>
+          <div class="badge-row">
+            <div class="badge">Policy Status: <strong>Active</strong></div>
+            <div class="badge">Package: <strong>Multi-Vehicle Preferred</strong></div>
+            <div class="badge">Roadside Assistance: <strong>Included</strong></div>
+            <div class="badge">Paperless + Auto Pay: <strong>Enabled</strong></div>
+          </div>
+        </div>
+        <div>
+          <p><strong>Insured:</strong> Ann Reisenweber</p>
+          <p><strong>Policy Number:</strong> ACA-PA-4589-2217</p>
+          <p><strong>Effective:</strong> Jan 12, 2026 - Jul 12, 2026</p>
+          <p><strong>Agency:</strong> AAA ACA Club Insurance Agency, Inc.</p>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="label">Vehicles Insured</div>
+          <div class="value">3</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">6-Month Premium</div>
+          <div class="value">$3,842</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Liability Limit</div>
+          <div class="value">250/500/100</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Deductibles</div>
+          <div class="value">Comp $250 / Coll $500</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="stack">
+        <div class="panel">
+          <h2>Customer & Policy Snapshot</h2>
+          <div class="customer-grid" style="margin-bottom:14px;">
+            <div class="field">
+              <div class="k">Named Insured</div>
+              <div class="v">Ann Reisenweber</div>
+              <div class="sub">Preferred contact: ann.reisenweber@email.example</div>
+            </div>
+            <div class="field">
+              <div class="k">Garaging Address</div>
+              <div class="v">Pittsburgh, Pennsylvania</div>
+              <div class="sub">Primary residence and vehicle storage location</div>
+            </div>
+          </div>
+          <div class="policy-grid">
+            <div class="field">
+              <div class="k">Billing Plan</div>
+              <div class="v">Monthly EFT</div>
+              <div class="sub">Next payment due: May 12, 2026</div>
+            </div>
+            <div class="field">
+              <div class="k">Current Term Premium</div>
+              <div class="v">$3,842</div>
+              <div class="sub">Estimated monthly installment: $640.33</div>
+            </div>
+            <div class="field">
+              <div class="k">Policy Form</div>
+              <div class="v">Personal Auto - Preferred Tier</div>
+              <div class="sub">Bundled discounts applied</div>
+            </div>
+            <div class="field">
+              <div class="k">Membership Benefits</div>
+              <div class="v">Classic Roadside + Towing</div>
+              <div class="sub">Fuel delivery, battery jump, lockout assistance</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Policy-Level Coverages</h2>
+          <div class="cover-list">
+            <div class="cover-item">
+              <div>
+                <strong>Bodily Injury Liability</strong>
+                <span>Protects against injury claims when the insured is at fault.</span>
+              </div>
+              <div class="limit">$250,000 / $500,000</div>
+            </div>
+            <div class="cover-item">
+              <div>
+                <strong>Property Damage Liability</strong>
+                <span>Damage to another person's vehicle or property.</span>
+              </div>
+              <div class="limit">$100,000</div>
+            </div>
+            <div class="cover-item">
+              <div>
+                <strong>Uninsured / Underinsured Motorist BI</strong>
+                <span>Injury protection if another driver has little or no insurance.</span>
+              </div>
+              <div class="limit">$250,000 / $500,000</div>
+            </div>
+            <div class="cover-item">
+              <div>
+                <strong>Medical Payments</strong>
+                <span>Immediate medical expense support for covered occupants.</span>
+              </div>
+              <div class="limit">$10,000 / person</div>
+            </div>
+            <div class="cover-item">
+              <div>
+                <strong>Rental Reimbursement</strong>
+                <span>Transportation expense during covered repairs.</span>
+              </div>
+              <div class="limit">$50/day, max $1,500</div>
+            </div>
+            <div class="cover-item">
+              <div>
+                <strong>Roadside Assistance</strong>
+                <span>Towing, jump-start, lockout, flat tire, fuel delivery.</span>
+              </div>
+              <div class="limit">Included</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="panel driver-card">
+          <h2>Primary Driver Profile</h2>
+          <div class="field" style="margin-bottom: 14px;">
+            <div class="k">Driver Summary</div>
+            <div class="v">Ann Reisenweber</div>
+            <div class="sub">Preferred risk profile | Good driver discount applied</div>
+          </div>
+          <ul>
+            <li>Multi-vehicle discount active</li>
+            <li>Home/auto bundle indicator enabled</li>
+            <li>Safe driving / claims-free discount shown in rating profile</li>
+            <li>Vehicle use mix includes commute, pleasure, and family transport</li>
+            <li>Estimated annual mileage ranges from 8,500 to 14,000 miles per vehicle</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h2>Premium Allocation by Vehicle</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Vehicle</th>
+                <th>Use</th>
+                <th>6-Mo Premium</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2024 Honda Odyssey Elite</td>
+                <td>Family / commute</td>
+                <td>$1,204</td>
+                <td class="status-good">Active</td>
+              </tr>
+              <tr>
+                <td>2023 Jeep Wrangler Unlimited Sahara 4xe</td>
+                <td>Pleasure / seasonal travel</td>
+                <td>$1,338</td>
+                <td class="status-good">Active</td>
+              </tr>
+              <tr>
+                <td>2022 BMW 540i xDrive Sedan</td>
+                <td>Primary daily driver</td>
+                <td>$1,300</td>
+                <td class="status-good">Active</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <h2>Claims & Service Summary</h2>
+          <div class="policy-grid">
+            <div class="field">
+              <div class="k">Claims in Current Rating Window</div>
+              <div class="v">0 At-Fault Claims</div>
+              <div class="sub">Loss-free discount retained</div>
+            </div>
+            <div class="field">
+              <div class="k">Glass Coverage</div>
+              <div class="v">Included via Comprehensive</div>
+              <div class="sub">Subject to comp deductible unless waived by endorsement</div>
+            </div>
+            <div class="field">
+              <div class="k">Loan / Lease Gap</div>
+              <div class="v">BMW + Jeep only</div>
+              <div class="sub">Applied where financing indicator is active</div>
+            </div>
+            <div class="field">
+              <div class="k">ID Cards</div>
+              <div class="v">Digital + Printable</div>
+              <div class="sub">Accessible via AAA account portal and mobile app</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <article class="vehicle-card">
+      <div class="vehicle-header">
+        <div class="vehicle-title">
+          <h3>2024 Honda Odyssey Elite</h3>
+          <p>Mini Van | VIN: 5FNRL6H94RB102761 | Exterior: Sonic Gray Pearl | Interior: Mocha Leather</p>
+        </div>
+        <div class="pill-group">
+          <div class="pill yellow">Primary Family Vehicle</div>
+          <div class="pill">Seats 8</div>
+          <div class="pill">AWD</div>
+          <div class="pill">Full Coverage</div>
+        </div>
+      </div>
+      <div class="vehicle-body">
+        <div class="spec-grid">
+          <div class="spec"><div class="k">Engine</div><div class="v">3.5L V6 i-VTEC, 280 hp</div></div>
+          <div class="spec"><div class="k">Transmission</div><div class="v">10-speed automatic</div></div>
+          <div class="spec"><div class="k">Safety Equipment</div><div class="v">Honda Sensing, blind spot, rear cross traffic alert, parking sensors</div></div>
+          <div class="spec"><div class="k">Annual Mileage</div><div class="v">14,000 miles</div></div>
+          <div class="spec"><div class="k">Primary Use</div><div class="v">School runs, family travel, commuting</div></div>
+          <div class="spec"><div class="k">Ownership</div><div class="v">Owned / financed</div></div>
+          <div class="spec"><div class="k">Garaging</div><div class="v">Attached home garage</div></div>
+          <div class="spec"><div class="k">Anti-Theft</div><div class="v">Factory immobilizer, alarm, keyless access</div></div>
+        </div>
+        <div class="two-col">
+          <div class="coverage-card">
+            <h4>Vehicle Coverages</h4>
+            <table>
+              <tbody>
+                <tr><th>Coverage</th><th>Limit / Deductible</th></tr>
+                <tr><td>Liability</td><td>Policy limits apply</td></tr>
+                <tr><td>Comprehensive</td><td>$250 deductible</td></tr>
+                <tr><td>Collision</td><td>$500 deductible</td></tr>
+                <tr><td>Rental Reimbursement</td><td>$50/day, max $1,500</td></tr>
+                <tr><td>Towing & Labor</td><td>Included</td></tr>
+                <tr><td>New Car Replacement</td><td>Active first eligible model years</td></tr>
+                <tr><td>OEM Parts Endorsement</td><td>Included</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="notes-box">
+            <h4>Vehicle Notes</h4>
+            <ul>
+              <li>Top-trim Elite package with integrated rear entertainment and cabin camera.</li>
+              <li>Sliding side doors, family-oriented occupancy, and child passenger usage noted in risk profile.</li>
+              <li>Higher annual mileage but strong safety suite helps offset premium impact.</li>
+              <li>Best suited as the household's primary people-mover and long-distance trip vehicle.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="vehicle-card">
+      <div class="vehicle-header">
+        <div class="vehicle-title">
+          <h3>2023 Jeep Wrangler Unlimited Sahara 4xe</h3>
+          <p>Sport Utility / Convertible | VIN: 1C4JJXP68PW672144 | Exterior: Bright White Clear-Coat | Interior: Black McKinley Trim</p>
+        </div>
+        <div class="pill-group">
+          <div class="pill yellow">Adventure / Recreation</div>
+          <div class="pill">Plug-In Hybrid</div>
+          <div class="pill">4x4</div>
+          <div class="pill">Accessory Coverage</div>
+        </div>
+      </div>
+      <div class="vehicle-body">
+        <div class="spec-grid">
+          <div class="spec"><div class="k">Powertrain</div><div class="v">2.0L Turbo PHEV, 375 hp combined / 470 lb-ft</div></div>
+          <div class="spec"><div class="k">Transmission</div><div class="v">8-speed automatic</div></div>
+          <div class="spec"><div class="k">Body Style</div><div class="v">4-door removable hardtop</div></div>
+          <div class="spec"><div class="k">Annual Mileage</div><div class="v">8,500 miles</div></div>
+          <div class="spec"><div class="k">Primary Use</div><div class="v">Weekend trips, leisure driving, seasonal use</div></div>
+          <div class="spec"><div class="k">Ownership</div><div class="v">Leased</div></div>
+          <div class="spec"><div class="k">Charging</div><div class="v">Home Level 2 charger</div></div>
+          <div class="spec"><div class="k">Driver Assist</div><div class="v">Adaptive cruise, forward collision warning, park assist</div></div>
+        </div>
+        <div class="two-col">
+          <div class="coverage-card">
+            <h4>Vehicle Coverages</h4>
+            <table>
+              <tbody>
+                <tr><th>Coverage</th><th>Limit / Deductible</th></tr>
+                <tr><td>Liability</td><td>Policy limits apply</td></tr>
+                <tr><td>Comprehensive</td><td>$250 deductible</td></tr>
+                <tr><td>Collision</td><td>$500 deductible</td></tr>
+                <tr><td>UM/UIM</td><td>Policy limits apply</td></tr>
+                <tr><td>Lease / Loan Gap</td><td>Included</td></tr>
+                <tr><td>Custom Equipment</td><td>$3,000 accessory limit</td></tr>
+                <tr><td>Trip Interruption</td><td>Included with roadside membership benefit</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="notes-box">
+            <h4>Vehicle Notes</h4>
+            <ul>
+              <li>Higher collision exposure rating due to repair cost, convertible/removable top, and off-road design.</li>
+              <li>Plug-in hybrid battery system and charging equipment noted on file.</li>
+              <li>Accessory endorsement intended for factory rails, upgraded wheels, and protected add-ons.</li>
+              <li>Seasonal recreational usage helps reduce annual mileage compared with the primary commuter car.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="vehicle-card">
+      <div class="vehicle-header">
+        <div class="vehicle-title">
+          <h3>2022 BMW 540i xDrive Sedan</h3>
+          <p>Luxury Sedan | VIN: WBA53BJ01NCK44821 | Exterior: Carbon Black Metallic | Interior: Cognac Vernasca Leather</p>
+        </div>
+        <div class="pill-group">
+          <div class="pill yellow">Primary Daily Driver</div>
+          <div class="pill">AWD</div>
+          <div class="pill">Luxury Performance</div>
+          <div class="pill">Gap + OEM Parts</div>
+        </div>
+      </div>
+      <div class="vehicle-body">
+        <div class="spec-grid">
+          <div class="spec"><div class="k">Engine</div><div class="v">3.0L TwinPower Turbo inline-6, 335 hp</div></div>
+          <div class="spec"><div class="k">Transmission</div><div class="v">8-speed sport automatic</div></div>
+          <div class="spec"><div class="k">Technology</div><div class="v">Head-up display, surround view, lane assist, adaptive LED</div></div>
+          <div class="spec"><div class="k">Annual Mileage</div><div class="v">12,500 miles</div></div>
+          <div class="spec"><div class="k">Primary Use</div><div class="v">Commute, business errands, personal travel</div></div>
+          <div class="spec"><div class="k">Ownership</div><div class="v">Financed</div></div>
+          <div class="spec"><div class="k">Wheel / Tire</div><div class="v">19-inch staggered all-season run-flats</div></div>
+          <div class="spec"><div class="k">Security</div><div class="v">Factory alarm, BMW ConnectedDrive, immobilizer</div></div>
+        </div>
+        <div class="two-col">
+          <div class="coverage-card">
+            <h4>Vehicle Coverages</h4>
+            <table>
+              <tbody>
+                <tr><th>Coverage</th><th>Limit / Deductible</th></tr>
+                <tr><td>Liability</td><td>Policy limits apply</td></tr>
+                <tr><td>Comprehensive</td><td>$250 deductible</td></tr>
+                <tr><td>Collision</td><td>$500 deductible</td></tr>
+                <tr><td>Medical Payments</td><td>$10,000 / person</td></tr>
+                <tr><td>Rental Reimbursement</td><td>Up to luxury class cap</td></tr>
+                <tr><td>Lease / Loan Gap</td><td>Included while financed balance remains</td></tr>
+                <tr><td>OEM Parts Endorsement</td><td>Included</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="notes-box">
+            <h4>Vehicle Notes</h4>
+            <ul>
+              <li>Luxury repair severity and parts cost contribute to higher comprehensive/collision rating.</li>
+              <li>Driver assistance features support preferred-tier placement and may improve loss experience.</li>
+              <li>Primary commuting vehicle with balanced mileage and strong garaging profile.</li>
+              <li>Recommended for enhanced glass and wheel protection review at renewal due to premium wheel package.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="footer-note">
+      This page is a <strong>design mockup</strong> created for demonstration purposes only. Policy numbers, premiums, VINs, coverages, contact details, and vehicle details are sample data and not tied to an actual AAA policy.
+      <div class="muted" style="margin-top:8px;">Color theme is AAA-inspired, using navy/yellow styling drawn from the public look and feel of AAA and AAA Club Alliance websites.</div>
+    </div>
+  </div>
+</body>
+</html>
